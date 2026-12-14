@@ -2,7 +2,7 @@
 // Campus Support Portal - Node.js + MongoDB Backend
 
 const USE_MOCK_DATA = false;
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://campus-care-backend-295t.onrender.com/api";
 const STORAGE_KEY = "campus_support_tickets_v1";
 const NOTIFICATION_KEY = "campus_support_notifications_v1";
 

@@ -1,6 +1,7 @@
+
 // Campus Support Admin Dashboard
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://campus-care-backend-295t.onrender.com/api";
 const TOKEN_KEY = "campus_support_admin_token";
 
 const $ = id => document.getElementById(id);
