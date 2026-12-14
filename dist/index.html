@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCare | Student Support Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">C</span>
+      <span>Campus<span class="brand-light">Care</span>
+        <small>STUDENT SUPPORT PORTAL</small>
+      </span>
+    </a>
+
+    <nav>
+      <a href="#new-ticket">Create Ticket</a>
+      <a href="#track">Track Ticket</a>
+      <a href="#my-tickets">My Tickets</a>
+    </nav>
+
+    <button class="notification-button" id="notificationButton" aria-label="Notifications">
+      ♧ <span id="notificationCount" class="notification-count">0</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">STUDENT SUPPORT PORTAL</p>
+        <h1>How can we help you?</h1>
+        <p>Submit a support request and follow its progress until your issue is resolved.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle">✓</div>
+        <span class="art-dot dot-one"></span>
+        <span class="art-dot dot-two"></span>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Ticket overview">
+      <article class="stat-card">
+        <span class="stat-icon blue">▤</span>
+        <div><p>Total Tickets</p><strong id="totalTickets">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon amber">◷</span>
+        <div><p>Pending</p><strong id="pendingTickets">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon violet">↻</span>
+        <div><p>In Progress</p><strong id="progressTickets">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon green">✓</span>
+        <div><p>Resolved</p><strong id="resolvedTickets">0</strong></div>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel" id="new-ticket">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NEED ASSISTANCE?</p>
+            <h2>Create a Support Ticket</h2>
+          </div>
+          <span class="required-note">* Required fields</span>
+        </div>
+
+        <form id="ticketForm">
+          <div class="form-grid">
+            <label>Support Team <em>*</em>
+              <select id="team" required>
+                <option value="">Select support team</option>
+              </select>
+            </label>
+
+            <label>Category <em>*</em>
+              <select id="category" required>
+                <option value="">Select category</option>
+              </select>
+            </label>
+
+            <label>Full Name <em>*</em>
+              <input id="studentName" required placeholder="Enter your name">
+            </label>
+
+            <label>Email Address <em>*</em>
+              <input id="email" type="email" required placeholder="name@example.com">
+            </label>
+
+            <label>Mobile Number
+              <input id="phone" type="tel" placeholder="Enter mobile number">
+            </label>
+
+            <label>Student ID
+              <input id="identity" placeholder="Enter student ID">
+            </label>
+
+            <label class="full">Subject <em>*</em>
+              <input id="subject" required maxlength="120" placeholder="Briefly describe your issue">
+            </label>
+
+            <label class="full">Problem Description
+              <textarea id="description" rows="5" placeholder="Explain your problem with details..."></textarea>
+            </label>
+
+            <label class="full">Relevant Link (optional)
+              <input id="link" type="url" placeholder="https://...">
+            </label>
+          </div>
+
+          <label class="urgent-check">
+            <input id="urgent" type="checkbox"> Mark this ticket as urgent
+          </label>
+
+          <button class="primary-button" type="submit">
+            Submit Ticket <span>→</span>
+          </button>
+
+          <p class="form-hint">
+            Your ticket reference will appear after submission. Keep it to track your request.
+          </p>
+        </form>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel track-panel" id="track">
+          <p class="eyebrow">CHECK PROGRESS</p>
+          <h2>Track Your Ticket</h2>
+          <p class="muted">Enter your ticket reference to see the latest status and updates.</p>
+
+          <form id="trackForm" class="track-form">
+            <input id="trackId" required placeholder="e.g. TKT-20261213-1234">
+            <button type="submit" aria-label="Track ticket">→</button>
+          </form>
+
+          <div id="trackingResult" class="tracking-result">
+            <div class="empty-state">Your ticket progress will appear here.</div>
+          </div>
+        </section>
+
+        <section class="tip-card">
+          <span>ⓘ</span>
+          <div>
+            <strong>Need an update?</strong>
+            <p>Check your ticket status here. Notifications are shown when the ticket status changes.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel tickets-panel" id="my-tickets">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR REQUESTS</p>
+          <h2>Recent Tickets</h2>
+        </div>
+        <button id="refreshButton" class="secondary-button">↻ Refresh</button>
+      </div>
+
+      <div id="ticketList" class="ticket-list">
+        <div class="empty-state">No tickets submitted in this browser yet.</div>
+      </div>
+    </section>
+
+    <section class="panel notification-panel" id="notifications">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">UPDATES</p>
+          <h2>Notifications</h2>
+        </div>
+        <button id="markReadButton" class="secondary-button">Mark all as read</button>
+      </div>
+
+      <div id="notificationList">
+        <div class="empty-state">No notifications yet.</div>
+      </div>
+    </section>
+
+    <section class="demo-notice">
+      <strong>Development demo:</strong>
+      Tickets are currently saved in this browser only. Use the “Demo: Resolve” action on a ticket to test the resolved notification. Connect the API in <code>app.js</code> for real multi-user tracking.
+    </section>
+  </main>
+
+  <footer>
+    CampusCare <span>Student-first support experience</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

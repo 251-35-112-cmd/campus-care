@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCare | Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">C</span>
+      <span>Campus<span class="brand-light">Care</span>
+        <small>ADMIN CONTROL PANEL</small>
+      </span>
+    </a>
+
+    <nav>
+      <a href="index.html">Student Portal</a>
+    </nav>
+
+    <button id="logoutButton" class="secondary-button hidden" type="button">
+      Log out
+    </button>
+  </header>
+
+  <main class="container">
+    <section id="loginSection" class="panel login-panel">
+      <p class="eyebrow">ADMINISTRATOR ACCESS</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage student support tickets.</p>
+
+      <form id="loginForm">
+        <label>Email Address
+          <input id="adminEmail" type="email" autocomplete="username" required placeholder="admin@example.com">
+        </label>
+
+        <label>Password
+          <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+        </label>
+
+        <button class="primary-button" type="submit">
+          Login to Dashboard <span>→</span>
+        </button>
+
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h1>CampusCare Dashboard</h1>
+          <p>Review student complaints and manage their progress.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-circle">✓</div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon blue">▤</span>
+          <div><p>Total Tickets</p><strong id="totalCount">0</strong></div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon amber">◷</span>
+          <div><p>Pending</p><strong id="pendingCount">0</strong></div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon violet">↻</span>
+          <div><p>In Progress</p><strong id="progressCount">0</strong></div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon green">✓</span>
+          <div><p>Resolved</p><strong id="resolvedCount">0</strong></div>
+        </article>
+      </section>
+
+      <section class="panel tickets-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TICKET MANAGEMENT</p>
+            <h2>All Student Complaints</h2>
+          </div>
+
+          <button id="refreshButton" class="secondary-button" type="button">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search ticket, student, ID or email">
+
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+
+          <select id="departmentFilter">
+            <option value="">All departments</option>
+          </select>
+        </div>
+
+        <div id="dashboardMessage" class="message" role="status"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Student</th>
+                <th>Department / Category</th>
+                <th>Description</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+
+            <tbody id="ticketTableBody">
+              <tr>
+                <td colspan="7" class="empty">No tickets loaded.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    CampusCare <span>Admin Dashboard</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
